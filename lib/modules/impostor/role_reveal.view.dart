@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:igno/core/models/player.dart';
 import 'package:igno/modules/hub/views/hub.view.dart';
 import '../../core/widgets/coverable.widget.dart';
 
@@ -40,19 +41,21 @@ class RoleRevealViewState extends State<RoleRevealView> {
       // All players have viewed their role
       return Scaffold(
         appBar: AppBar(title: const Text('Roles assigned')),
-        body: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.check_circle_outline, size: 64, color: Colors.green),
-              const SizedBox(height: 12),
-              const Text('All players have seen their roles.', style: TextStyle(fontSize: 18)),
-              const SizedBox(height: 12),
-              ElevatedButton(
-                onPressed: () => Navigator.of(context).pop(),
-                child: const Text('Finish / Start game'),
-              ),
-            ],
+        body: SafeArea(
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.check_circle_outline, size: 64, color: Colors.green),
+                const SizedBox(height: 12),
+                const Text('Todos los jugadores han visto su rol.', style: TextStyle(fontSize: 18)),
+                const SizedBox(height: 12),
+                ElevatedButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: const Text('Terminar / Iniciar'),
+                ),
+              ],
+            ),
           ),
         ),
       );

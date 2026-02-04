@@ -31,11 +31,19 @@ final lightTheme = ThemeData(
       padding: WidgetStatePropertyAll(const EdgeInsets.symmetric(vertical: 12, horizontal: 16)),
     ),
   ),
+  iconButtonTheme: IconButtonThemeData(
+    style: ButtonStyle(
+      backgroundColor: WidgetStatePropertyAll(MyColors.primary),
+      foregroundColor: WidgetStatePropertyAll(MyColors.onPrimary),
+      shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
+      padding: WidgetStatePropertyAll(const EdgeInsets.all(8)),
+    )
+  ),
   inputDecorationTheme: InputDecorationTheme(
     filled: true,
     fillColor: MyColors.inputBackground,
     contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-    border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none),
+    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
   ),
   sliderTheme: SliderThemeData(
     activeTrackColor: MyColors.accent,
@@ -103,7 +111,7 @@ final darkTheme = ThemeData(
   ),
   inputDecorationTheme: InputDecorationTheme(
     filled: true,
-    fillColor: MyColors.surfaceVariant,
+    fillColor: MyColors.inputBackgroundDark,
     contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
     border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none),
     hintStyle: TextStyle(color: MyColors.onSurface.withOpacity(0.6)),
@@ -128,8 +136,8 @@ final darkTheme = ThemeData(
   ),
   dialogTheme: DialogThemeData(
     backgroundColor: MyColors.surfaceDark,
-    titleTextStyle: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: MyColors.onSurface),
-    contentTextStyle: TextStyle(color: MyColors.onSurface),
+    titleTextStyle: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: MyColors.onSurfaceDark),
+    contentTextStyle: TextStyle(color: MyColors.onSurfaceDark),
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
   ),
   bottomSheetTheme: BottomSheetThemeData(
@@ -166,11 +174,13 @@ final darkTheme = ThemeData(
     textStyle: TextStyle(color: MyColors.onSurface),
   ),
   listTileTheme: ListTileThemeData(
-    tileColor: MyColors.surfaceVariant,
-    iconColor: MyColors.onSurface,
-    textColor: MyColors.onSurface,
+    tileColor: MyColors.listTileDark,
+    iconColor: MyColors.onSurfaceDark,
+    textColor: MyColors.onSurfaceDark,
     dense: false,
+
   ),
+
   dividerTheme: DividerThemeData(color: MyColors.onSurface.withOpacity(0.12), thickness: 1),
   scrollbarTheme: ScrollbarThemeData(
     thumbColor: WidgetStatePropertyAll(MyColors.onSurface.withOpacity(0.4)),
