@@ -7,10 +7,11 @@ class MyColors {
   static const background = Color(0xffffffff);
   static const inputBackground = Color(0xfff5f5f5);
   static const foreground = Color(0xfff5f5f5);
-  static const accent = Color(0xff886eff);
+  static const inputForeground = Color(0xfff5f5f5);
+  static const accent = Color(0xff03c470);
   static const onSurface = Color(0xff121212);
   static const surfaceVariant = Color(0xfff0e6ff);
-  static const surface = Color(0xff886eff);
+  static const surface = Color(0xff03c470);
 
   static const primaryDark = Color(0xff03c470);
   static const onPrimaryDark = Color(0xffffefff);

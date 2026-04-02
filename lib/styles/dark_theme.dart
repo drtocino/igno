@@ -1,67 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:igno/styles/colors.dart';
 
-final lightTheme = ThemeData(
-  colorScheme: ColorScheme.fromSeed(seedColor: MyColors.primary),
-  primaryColor: MyColors.primary,
-  scaffoldBackgroundColor: MyColors.background,
-  appBarTheme: AppBarTheme(
-    backgroundColor: MyColors.primary,
-    foregroundColor: MyColors.onPrimary,
-    elevation: 0,
-    centerTitle: true,
-  ),
-  textTheme: const TextTheme(
-    headlineSmall: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
-    titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-    bodyMedium: TextStyle(fontSize: 14),
-    labelLarge: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-  ),
-  cardTheme: CardThemeData(
-    color: MyColors.surface,
-    elevation: 4,
-    margin: EdgeInsets.zero,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-  ),
-  elevatedButtonTheme: ElevatedButtonThemeData(
-    style: ButtonStyle(
-      backgroundColor: WidgetStatePropertyAll(MyColors.primary),
-      foregroundColor: WidgetStatePropertyAll(MyColors.onPrimary),
-      shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
-      padding: WidgetStatePropertyAll(const EdgeInsets.symmetric(vertical: 12, horizontal: 16)),
-    ),
-  ),
-  iconButtonTheme: IconButtonThemeData(
-    style: ButtonStyle(
-      backgroundColor: WidgetStatePropertyAll(MyColors.primary),
-      foregroundColor: WidgetStatePropertyAll(MyColors.onPrimary),
-      shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
-      padding: WidgetStatePropertyAll(const EdgeInsets.all(8)),
-    )
-  ),
-  inputDecorationTheme: InputDecorationTheme(
-    filled: true,
-    fillColor: MyColors.inputBackground,
-    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
-  ),
-  sliderTheme: SliderThemeData(
-    activeTrackColor: MyColors.accent,
-    thumbColor: MyColors.accent,
-  ),
-  progressIndicatorTheme: ProgressIndicatorThemeData(color: MyColors.accent),
-  bottomNavigationBarTheme: BottomNavigationBarThemeData(
-    backgroundColor: MyColors.surfaceVariant,
-    selectedItemColor: MyColors.primary,
-    unselectedItemColor: MyColors.onSurface.withOpacity(0.6),
-  ),
-  // elevatedButtonTheme: ElevatedButtonThemeData(
-  //   style: ButtonStyle(
-  //     backgroundColor: WidgetStatePropertyAll(MyColors.primary),
-  //   )
-  // )
-);
-
 final darkTheme = ThemeData(
   brightness: Brightness.dark,
   primaryColor: MyColors.primaryDark,
@@ -178,7 +117,7 @@ final darkTheme = ThemeData(
     iconColor: MyColors.onSurfaceDark,
     textColor: MyColors.onSurfaceDark,
     dense: false,
-
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
   ),
 
   dividerTheme: DividerThemeData(color: MyColors.onSurface.withOpacity(0.12), thickness: 1),

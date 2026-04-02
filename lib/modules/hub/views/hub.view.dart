@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:igno/core/models/player.dart';
 import 'package:igno/modules/hub/views/game_card.widget.dart';
 import 'package:igno/modules/impostor/players_register.view.dart';
-import 'package:igno/modules/impostor/role_reveal.view.dart';
 import 'package:igno/styles/colors.dart';
 
 class HubView extends StatefulWidget {
@@ -28,7 +27,7 @@ class HubViewState extends State<HubView> {
     // ];
 
     return Material(
-      color: MyColors.backgroundDark,
+      color: Theme.of(context).colorScheme.surface,
       child: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16.0),
@@ -65,29 +64,24 @@ class HubViewState extends State<HubView> {
                       ),
                       SizedBox(
                         width: itemWidth,
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: MyColors.inputBackgroundDark,
-
-                          ),
-                          child: GameCardWidget(
-                            title: 'Ruleta',
-                            subtitle: 'Juega a la ruleta biblica!',
-                            imagePath: 'lib/assets/images/roulette.png',
-                            onTap: () {
-                              showDialog(context: context, builder: (_) => AlertDialog(
-                                  title: Text('Coming Soon'),
-                                  content: Text('This game is coming soon!'),
-                                  actions: [
-                                    TextButton(
-                                      onPressed: () => Navigator.of(context).pop(),
-                                      child: Text('OK'),
-                                    ),
-                                  ],
-                                )
-                              );
-                            },
-                          ),
+                        child: GameCardWidget(
+                          blocked: true,
+                          title: 'Ruleta',
+                          subtitle: 'Juega a la ruleta biblica!',
+                          imagePath: 'lib/assets/images/roulette.png',
+                          onTap: () {
+                            showDialog(context: context, builder: (_) => AlertDialog(
+                                title: Text('Coming Soon'),
+                                content: Text('This game is coming soon!'),
+                                actions: [
+                                  TextButton(
+                                    onPressed: () => Navigator.of(context).pop(),
+                                    child: Text('OK'),
+                                  ),
+                                ],
+                              )
+                            );
+                          },
                         ),
                       ),
                     ],

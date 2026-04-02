@@ -7,7 +7,7 @@ import 'dart:math';
 import '../../core/models/player.dart';
 
 class PlayersRegisterView extends StatefulWidget {
-  const PlayersRegisterView({Key? key}) : super(key: key);
+  const PlayersRegisterView({super.key});
 
   @override
   _PlayersRegisterViewState createState() => _PlayersRegisterViewState();
@@ -75,10 +75,6 @@ class _PlayersRegisterViewState extends State<PlayersRegisterView> {
                     child: TextField(
                       controller: _controller,
                       focusNode: _focusNode,
-                      // decoration: const InputDecoration(
-                      //   labelText: 'Nombre de jugador',
-                      //   border: OutlineInputBorder(),
-                      // ),
                       onSubmitted: (_) => _addPlayer(),
                     ),
                   ),
@@ -90,7 +86,6 @@ class _PlayersRegisterViewState extends State<PlayersRegisterView> {
                 ],
               ),
               const SizedBox(height: 12),
-              // Info when empty
               if (_players.isEmpty)
                 Expanded(
                   child: Center(
@@ -107,28 +102,35 @@ class _PlayersRegisterViewState extends State<PlayersRegisterView> {
                   child: Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(8),
-                      color: MyColors.inputBackgroundDark,
+                      color: Theme.of(context).colorScheme.surface,
                     ),
                     child: ReorderableListView(
                         onReorder: _onReorder,
+                        clipBehavior: Clip.antiAlias,
                         padding: const EdgeInsets.symmetric(vertical: 8),
                         children: [
                           for (int i = 0; i < _players.length; i++)
-                            ListTile(
-                              key: ValueKey(_players[i].id),
+                          Container(
+                            key: ValueKey(_players[i].id),
+                            // margin: const EdgeInsets.all(8.0), // Adds space so borders are visible
+                            clipBehavior: Clip.antiAlias,
+                            decoration: BoxDecoration(
+                              color: Colors.white, // Background of the tile
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: Theme.of(context).colorScheme.onSurface, width: 2), // The persistent border
+                            ),
+                            child: ListTile(
                               leading: const Icon(Icons.drag_handle),
-                              title: Text(_players[i].name),
-                              trailing: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  IconButton(
-                                    icon: const Icon(Icons.delete),
-                                    onPressed: () => _removePlayer(i),
-                                    tooltip: 'Quitar jugador',
-                                  ),
-                                ],
+                              title: Text(_players[i].name, style: TextStyle(backgroundColor: Colors.transparent),),
+                              tileColor: Colors.transparent,
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8), side: BorderSide(color: Theme.of(context).colorScheme.onSurface, width: 2)),
+                              trailing: IconButton(
+                                icon: const Icon(Icons.delete),
+                                onPressed: () => _removePlayer(i),
+                                tooltip: 'Quitar jugador',
                               ),
                             ),
+                          )
                         ],
                     ),
                   ),

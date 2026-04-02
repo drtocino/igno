@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:igno/modules/hub/views/hub.view.dart';
-import 'package:igno/styles/themes.dart';
+import 'package:igno/styles/dark_theme.dart';
+import 'package:igno/styles/light_theme.dart';
 
 void main() {
   runApp(const MyApp());

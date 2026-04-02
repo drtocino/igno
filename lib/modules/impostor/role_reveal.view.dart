@@ -1,7 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:igno/core/models/player.dart';
-import 'package:igno/modules/hub/views/hub.view.dart';
 import '../../core/widgets/coverable.widget.dart';
 
 class RoleRevealView extends StatefulWidget {
@@ -83,8 +82,8 @@ class RoleRevealViewState extends State<RoleRevealView> {
               height: widget.revealHeight,
               child: Coverable(
                 revealHeight: widget.revealHeight - 40,
-                child: _buildRoleCard(context, isVisible: true, isImpostor: _current == _impostorIndex),
                 cover: _buildCover(context),
+                child: _buildRoleCard(context, isVisible: true, isImpostor: _current == _impostorIndex),
               ),
             ),
 

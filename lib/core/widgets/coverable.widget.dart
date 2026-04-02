@@ -10,14 +10,14 @@ class Coverable extends StatefulWidget {
   final double minFlingVelocity; // optional: if released with enough velocity, you can customize behavior later
 
   const Coverable({
-    Key? key,
+    super.key,
     required this.child,
     required this.cover,
     this.revealHeight = 200.0,
     this.snapDuration = const Duration(milliseconds: 300),
     this.snapCurve = Curves.easeOut,
     this.minFlingVelocity = 700.0,
-  }) : super(key: key);
+  });
 
   @override
   _CoverableState createState() => _CoverableState();
